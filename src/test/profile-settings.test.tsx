@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import ProfilePage from "@/components/pages/profile";
@@ -28,11 +28,13 @@ describe("profile settings", () => {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     render(<QueryClientProvider client={client}><ProfilePage /></QueryClientProvider>);
     fireEvent.click(screen.getByRole("button", { name: "Settings & Personal Information" }));
+    const goalsSection = screen.getByText("Goals and Preferences").closest("details");
+    if (!goalsSection) throw new Error("Goals and Preferences section is missing.");
     fireEvent.click(screen.getByText("Goals and Preferences"));
-    fireEvent.click(screen.getByRole("button", { name: "Edit" }));
-    fireEvent.change(screen.getByLabelText("Primary goal"), { target: { value: "Improve discipline" } });
+    fireEvent.click(within(goalsSection).getByRole("button", { name: "Edit" }));
+    fireEvent.change(screen.getByLabelText("Primary goal"), { target: { value: "Learn new skills" } });
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
-    await waitFor(() => expect(mocks.update).toHaveBeenCalledWith(expect.objectContaining({ primaryGoal: "Improve discipline" })));
+    await waitFor(() => expect(mocks.update).toHaveBeenCalledWith(expect.objectContaining({ primaryGoal: "Learn new skills" })));
     expect(screen.getByText("Learning Profile")).toBeInTheDocument();
     expect(screen.getByText("Schedule and Availability")).toBeInTheDocument();
     client.clear();

@@ -36,7 +36,7 @@ const toolCall = () => `data: ${JSON.stringify({ choices: [{ delta: { tool_calls
 const textReply = () => `data: ${JSON.stringify({ choices: [{ delta: { content: "I could not finish the save." } }] })}\n\ndata: [DONE]\n\n`;
 
 async function post() {
-  return handler({ request: new Request("http://localhost/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: "Add a task to read a chapter", character: "Larry", history: [] }) }) });
+  return handler({ request: new Request("http://localhost/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: "Add a task to read a chapter", character: "Larry", history: [], tzOffsetMinutes: 300 }) }) });
 }
 
 beforeEach(() => {
@@ -62,6 +62,7 @@ describe("chat provider failure after tool execution", () => {
     const response = await post();
     const body = await response.json();
     expect(mocks.createHabit).toHaveBeenCalledTimes(1);
+    expect(mocks.getHabits).toHaveBeenCalledWith(300);
     expect(body.dataChanged).toBe(true);
     expect(body.saveUncertain).toBe(false);
   });

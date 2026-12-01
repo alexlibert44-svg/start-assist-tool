@@ -28,6 +28,7 @@ export function CommandCenter({ planningStarted }: { planningStarted: boolean })
   const dueToday = allHabits.filter((habit) => habit.kind !== "task" || (habit.dueAt && new Date(new Date(habit.dueAt).getTime() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10) === today));
   const pendingTasks = allHabits.filter((habit) => habit.kind === "task" && !habit.completed);
   const activePlan = plans.data?.find((plan) => plan.status === "active");
+  const draftPlan = plans.data?.find((plan) => plan.status === "draft");
   const nextActivities = activePlan?.schedule.filter((item) => item.date >= today && !item.completed).slice(0, 3) ?? [];
   const hasError = !!data && (!!plans.error || !!habits.error || !!stats.error);
 
@@ -85,10 +86,10 @@ export function CommandCenter({ planningStarted }: { planningStarted: boolean })
       {!data?.completedAt ? <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-3">
         <span className="text-sm text-muted-foreground">Complete each saved specialist profile to unlock lifestyle planning.</span>
         <Button asChild size="sm" variant="outline"><Link to="/team-setup">Team Setup</Link></Button>
-      </div> : !activePlan && !plans.data?.some((plan) => plan.status === "draft") ? <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-3">
+      </div> : draftPlan || planningStarted || !activePlan ? <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-3">
         <span className="text-sm text-muted-foreground">{data.stages.map((stage) => KIND_LABEL[stage.kind]).join(" · ")} ready.</span>
         <Button onClick={start} disabled={busy}>
-          {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}{error ? "Try again" : planningStarted ? "Resume Lifestyle Planning" : "Build My First Week"}
+          {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}{error ? "Try again" : planningStarted || draftPlan ? "Resume Lifestyle Planning" : "Build My First Week"}
         </Button>
       </div> : null}
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}

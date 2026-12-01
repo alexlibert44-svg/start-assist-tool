@@ -75,10 +75,18 @@ function Editor({ plan, onDone }: { plan: Plan; onDone: (approved: boolean) => v
     if (busy) return;
     setBusy(kind); setError(null);
     try {
-      if (kind === "reject") { await rejectPlan(plan.id); onDone(false); return; }
+      if (kind === "reject") {
+        await rejectPlan(plan.id);
+        await queryClient.invalidateQueries({ queryKey: PLANS_KEY });
+        onDone(false);
+        return;
+      }
       if (dirty) await save();
       if (kind === "save") { setSavedMsg("Changes saved."); return; }
       await approvePlan(plan.id);
+      await queryClient.invalidateQueries({ queryKey: PLANS_KEY });
+      await queryClient.invalidateQueries({ queryKey: [api.habits.list.path] });
+      await queryClient.invalidateQueries({ queryKey: STATS_KEY });
       onDone(true);
     } catch (e) { setError((e as Error).message); } finally { setBusy(null); }
   };
