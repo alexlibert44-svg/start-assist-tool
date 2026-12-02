@@ -206,7 +206,7 @@ export default function HabitsPage() {
                   aria-pressed={selectedDate === date} aria-label={`${dayName(date)}, ${date}${date === today ? ", today" : ""}`} onClick={() => setSelectedDate(date)}>
                   <span className="text-[11px]">{date === today ? "Today" : dayName(date).slice(0, 3)}</span>
                   <span className="text-xs">{date.slice(8)}</span>
-                  <span className="h-1 w-1 rounded-full bg-primary" aria-hidden="true" style={{ opacity: count ? 1 : 0 }} />
+                  <span className={`h-1 w-1 rounded-full bg-primary ${count ? "opacity-100" : "opacity-0"}`} aria-hidden="true" />
                 </Button>
               );
             })}
