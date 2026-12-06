@@ -14,7 +14,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { MessageSquarePlus, CheckCircle2, TrendingUp, Users, UserCircle, ClipboardList } from "lucide-react";
+import { MessageSquarePlus, CheckCircle2, TrendingUp, Users, UserCircle, ClipboardList, LayoutDashboard } from "lucide-react";
 import { useOpenCharacter } from "@/hooks/use-conversations";
 import { ConversationList } from "@/components/layout/conversation-list";
 import { toast } from "@/hooks/use-toast";
@@ -26,6 +26,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const larryOnlyNav = [
+    { title: "Command Center", url: "/command-center", icon: LayoutDashboard },
     { title: "Habit Tracker", url: "/habits", icon: CheckCircle2 },
     { title: "Points / Progress", url: "/progress", icon: TrendingUp },
     { title: "Profile", url: "/profile", icon: UserCircle },

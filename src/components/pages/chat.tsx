@@ -7,7 +7,6 @@ import { useNavigate } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { queryClient } from "@/lib/queryClient";
 import { api } from "@/shared/routes";
-import { CommandCenter } from "@/components/command-center";
 import { PlanReview } from "@/components/plan-review";
 import { PLANS_KEY } from "@/hooks/use-plans";
 import { PlanningQuestions } from "@/components/planning-questions";
@@ -237,12 +236,7 @@ export default function ChatPage({ conversationId }: { conversationId: string })
         </div>
       )}
 
-      {character.id === "Larry" && (
-        <>
-          <CommandCenter planningStarted={convData?.conversation.metadata["planning"] === "first_week"} />
-          <PlanReview conversationId={conversationId} openSignal={reviewSignal} />
-        </>
-      )}
+      {character.id === "Larry" && <PlanReview conversationId={conversationId} openSignal={reviewSignal} />}
       {/* Messages Area */}
       <div
         ref={scrollRef}
